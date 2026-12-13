@@ -9,5 +9,8 @@
   "gameCoin": [],
   "gameFlick": [],
   "gameSki": [],
-  "shareCodeNotFound": []
+  "shareCodeNotFound": [],
+  "qrModal": [
+    "color-contrast"
+  ]
 }
