@@ -69,7 +69,7 @@ export default function QrModal({
           </g>
         </svg>
 
-        <p className="mt-3 break-all text-[11px] leading-relaxed text-slate-400">{url}</p>
+        <p className="mt-3 break-all text-[11px] leading-relaxed text-slate-500">{url}</p>
 
         <div className="mt-4">
           <Button className="w-full" variant="secondary" onClick={onClose}>
