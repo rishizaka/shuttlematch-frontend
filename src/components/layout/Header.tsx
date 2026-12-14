@@ -100,15 +100,29 @@ export function Header() {
           </Link>
         </nav>
 
-        <button
-          type="button"
-          aria-label="メニュー"
-          aria-expanded={open}
-          onClick={openMenu}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 active:scale-90 lg:hidden"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
+        {/* 小さい画面: Instagram はメニューを開かなくても見えるよう、ハンバーガーの横にも置く
+            (lg 以上では上の主要ナビに出るので隠す)。ドロワー内の文字つきリンクも残している。 */}
+        <div className="flex items-center gap-1 lg:hidden">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="公式 Instagram(新しいタブで開く)"
+            title="公式 Instagram"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-brand-700"
+          >
+            <Instagram className="h-5 w-5" aria-hidden />
+          </a>
+          <button
+            type="button"
+            aria-label="メニュー"
+            aria-expanded={open}
+            onClick={openMenu}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 active:scale-90"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       {/* ドロワーは常時マウントし、open で開閉をトランジションする。閉じている間は
